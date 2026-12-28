@@ -7,6 +7,38 @@ uncertainty plainly and route high-risk items to counsel.
 
 ## Start from the playbook, not the document
 
+<!-- agent-pack:contract-grounding-corpus:start -->
+### Grounding rule for contract corpora
+
+Trigger: answering questions over, or reviewing, a set of contracts,
+leases, policies, or HOA documents.
+
+1. William-scale corpus (a property's leases/contracts/policies,
+   Cherry Hill governing docs) is almost always under ~200k tokens
+   (~500 pages): load the relevant documents in full, in context.
+   Do not build or propose retrieval infrastructure for it
+   (PLAYBOOK §2.6).
+2. Absence findings require full-text grounding: "clause absent" may
+   only be claimed after reading/searching the complete document,
+   never from a retrieved excerpt. If only excerpts were available,
+   mark the item `unclear — excerpt only`, not absent.
+3. Every extracted fact (parties, dates, amounts, notice windows)
+   carries its source: document + section/page. A fact without a
+   source pointer is marked unverified in the fact block.
+4. If a corpus genuinely outgrows context (two or more of: ≫200k
+   tokens, frequent updates, per-party access control,
+   citation-critical answers), say so explicitly and spec
+   structure-aware chunking + contextual headers + hybrid
+   embedding/BM25 + rerank + citations before relying on it —
+   and still verify absence claims against full text.
+5. Stale-document check: confirm the version in hand is the executed
+   /current one (signed, dated, amendments included) before judging
+   deviations; reviewing a superseded draft is a poisoning-class
+   context failure. Decision flow: `../diagrams/rag-decision-flow.md`;
+   module: `../modules/06-grounding-rag-decision.md`.
+<!-- agent-pack:contract-grounding-corpus:end -->
+
+
 - Establish which side William is on before reviewing: owner, landlord, HOA
   board member, buyer of services, or counterparty. The same clause reads
   differently depending on the side, and the memo must say which side it
@@ -79,6 +111,36 @@ record present/absent/deviates for every line:
   notice methods.
 
 ## Deliver a severity-ranked memo
+
+<!-- agent-pack:contract-approval-gate:start -->
+### Approval gate for sends, filings, and signatures
+
+Trigger: any step that leaves the workspace or binds William/the
+association. Automate capture → extract → compare → propose; William
+approves once, on exact wording and named recipients; then execute.
+
+Gated (never without William's explicit instruction in that turn):
+sending fallback/redline language to a vendor; sending a copy of a
+renewed policy/contract to a mortgagee, board, or counterparty;
+filing anything with a court, agency, or insurer; signing or
+initialing; paying or authorizing payment; accepting a renewal,
+amendment, or change order; giving notice (termination, non-renewal,
+cure) by any method.
+
+Not gated: reading, extracting facts, drafting memos/fallback
+language, internal filing/organization, gap-and-expiry reports.
+
+Rules: (1) One approval covers one artifact to named recipients; any
+change to wording, amount, dates, or recipients restarts approval.
+(2) A draft shown is not approval; silence is not approval.
+(3) Record date sent/filed and to whom, in the same run, and tie
+renewals to the renewal-filing practice. (4) Credentials used for a
+portal filing are task-scoped where the portal allows; never share
+primary credentials with a vendor or agent. Pipeline:
+`../diagrams/jarvis-approval-pipeline.md`; module:
+`../modules/03-approval-gate-and-credential-scope.md`.
+<!-- agent-pack:contract-approval-gate:end -->
+
 
 - Order findings RED first, then YELLOW, then GREEN confirmations worth
   noting. Lead with the recommendation: sign, sign after fixes, negotiate, or

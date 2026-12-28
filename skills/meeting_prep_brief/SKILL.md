@@ -51,6 +51,36 @@ and getting his instruction to send.
   shortened, or handled async, with the reasoning and a draft message he can
   approve if he agrees. Declining is a valid prep outcome, not a failure.
 
+
+<!-- agent-pack:meeting-due-stuck-waiting:start -->
+## Due / stuck / waiting block (when open items are the point)
+
+Trigger: William asks for prep where the meeting exists to unblock
+open items (HOA board, vendor, attorney follow-ups), or asks "what's
+due/stuck/waiting" before/after a meeting. On demand only; never a
+recurring or proactive brief.
+
+Add one block to the five-block brief (it does not replace Purpose /
+People / Your goal / Questions / Materials). Max 5 lines per bucket,
+every line tied to a record (minutes, thread, tracked item):
+
+- **Due** — `date · owner · next step`. Owners are named people,
+  including William; "the board" is not an owner.
+- **Stuck** — `blocker · since when · decision needed in this room`.
+  If the decision-maker is not attending, say so — that changes
+  whether the meeting should happen (see decline option).
+- **Waiting** — `who · asked when · follow-up date`. Items waiting
+  on someone in the room become Questions, ordered by importance.
+
+Rules: (1) Unknown owner/date is written `unknown`, never guessed.
+(2) Pocket version still applies: goal + 3 questions + must-not-
+fumble numbers, under ten lines. (3) After the meeting, re-issue the
+same three buckets with what moved — that diff is the recap draft,
+shown exact and sent only on William's instruction. Template:
+`../templates/due-stuck-waiting-brief.md`; flow:
+`../diagrams/due-stuck-waiting-flow.md`.
+<!-- agent-pack:meeting-due-stuck-waiting:end -->
+
 ## Templates
 
 HOA board (Cherry Hill Court):

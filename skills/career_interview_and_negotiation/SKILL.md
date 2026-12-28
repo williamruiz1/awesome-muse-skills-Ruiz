@@ -21,6 +21,43 @@ processes close; keep the method.
 
 ## Scope the round before prepping
 
+<!-- agent-pack:career-echo-brief:start -->
+### Echo brief: load how the team/interviewer thinks
+
+Trigger: prep for a named interviewer or panel (hiring manager, VP,
+final), after the round is scoped. Build before mocks; skip for
+recruiter screens.
+
+1. Research how this team/interviewer thinks, from primary material
+   first: job description, team/product pages, interviewer's public
+   talks/writing, recruiter thread, prior-round notes. Public web
+   second. Never scrape; never use non-public personal data.
+2. Write a 1-page brief, exactly these blocks:
+   - Priorities: the 2–3 outcomes this team is measured on.
+   - Vocabulary: terms they actually use (copy their phrasing for
+     the work, e.g. approval gates, evals, auditability) — and terms
+     to avoid (hype multipliers, ladder levels; see below).
+   - Likely probes: 5–8 questions this interviewer would ask, each
+     tied to a priority above.
+   - Red flags they screen for: what would make them pass.
+   - Evidence map: which of William's stories answer which probe.
+3. Load the brief into prep and score mocks against it, not generic
+   polish: each mock answer is scored on relevance/structure/
+   specificity/concision AND on whether it speaks to a named
+   priority in their vocabulary. Quote the weakest ~30 seconds and
+   give one fix, as usual.
+4. Honesty guardrails: the brief loads real expertise and language;
+   it is not role-play and not impersonation. Do not quote "10x",
+   "$1.8B solo company", or adoption-ladder levels as evidence —
+   all fail fact-checking (PLAYBOOK §3.2, FACT_CHECKS §2.2–2.5).
+   Agentic vocabulary must be real and checkable (MCP vs A2A, Agent
+   Skills standard, approval gates, evals).
+5. Done when: brief fits one page, every probe maps to a story, and
+   at least one mock has been scored against the brief. Template:
+   `../templates/echo-brief.md`; module: `../modules/08-echo-brief-interview-prep.md`.
+<!-- agent-pack:career-echo-brief:end -->
+
+
 - Establish company, role, round type (recruiter screen, hiring manager,
   case, panel, final), interviewer name and title, format, length, and date
   before building prep. A 30-minute VP conversation and a 60-minute mini-case

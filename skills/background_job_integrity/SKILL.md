@@ -7,6 +7,35 @@
 
 ## Label approval-gated slots
 
+<!-- agent-pack:bgjob-approval-gate-credentials:start -->
+### Approval gate and credential scope (required per job)
+
+Trigger: creating, rewriting, or reporting on any scheduled/background
+job. Before the job is called ready, write these three lines into the
+job body itself (the worker sees neither this skill nor the chat):
+
+1. `Gate:` what needs William's approval before it happens. Gate is
+   mandatory for: sends, payments, deletes, filings, account changes,
+   and anything irreversible or external. No gate needed for: reads,
+   drafts, summaries, internal organization. Automate capture →
+   classify → research → propose; William approves once; then execute.
+2. `Credentials:` the exact scope the job runs with — task-scoped,
+   revocable, least-privilege. Never primary email, banking, or
+   tenant accounts. Dev and prod data are never shared with the job.
+3. `Backups:` where backups live and confirmation they are isolated
+   from agent reach (the job cannot delete or overwrite them).
+
+Rules: a chat instruction ("freeze", "don't touch prod") is not
+enforcement — enforcement is platform permissions and scoped
+credentials (Replit incident, FACT_CHECKS §1.6: deletion happened
+under an explicit freeze; data was recovered by rollback). If any of
+the three lines cannot be written truthfully, the job does not run
+unattended; report it as blocked, naming the missing line. Pipeline
+diagram: `../diagrams/jarvis-approval-pipeline.md`; module:
+`../modules/03-approval-gate-and-credential-scope.md`.
+<!-- agent-pack:bgjob-approval-gate-credentials:end -->
+
+
 - When a scheduled job can park on a per-item approval prompt, label that slot approval-gated in the schedule notes and the job body, so a later run or rewrite does not inherit a false "auto-posting" or "auto-sending" label.
 - Write the gate into the job body itself, because the worker running or rewriting the job sees neither this skill nor the conversation. State what needs approval, whose, and what the job does while waiting (nothing outbound).
 - Keep the label through schedule rewrites and version updates. A rewrite that drops the approval-gated label is a defect to fix in the same turn, not a change to propose.
@@ -24,6 +53,37 @@
 - When part of a batch failed, resend only the failed chunk, with counts. Refiring a whole list to fix a partial failure double-sends to everyone who already received it.
 - If the check cannot establish whether attempt one landed, say so plainly and let William decide; do not guess in either direction.
 
+
+<!-- agent-pack:bgjob-observability:start -->
+## Observability minimum for background jobs
+
+Trigger: any recurring job William relies on. Each run must leave:
+
+1. Structured log line(s): job name, run start/end, outcome
+   (clean / partial / parked / failed), counts (seen, acted on,
+   skipped, failed).
+2. One correlation ID per run, carried into every item the run
+   touches, so a bad record traces back to exactly one run.
+3. Counts reconciled against expectation (per grouping where the job
+   has groupings) before the run is reported clean.
+
+Alerting thresholds (alert only on breach, never on routine success):
+
+- Alert if the job fails 2 runs running, or a count deviates >20%
+  from its expected range, or a run parks on approval past its
+  scheduled slot.
+- No alert without a named action William can take. An alert with no
+  action is noise; log it instead.
+- Weekly (or per agreed cadence): success rate vs target, one line.
+  Below target two periods running → propose a fix or retire the job.
+
+Do not cite "7 levels / 13 layers" as authority — the components
+above are standard SRE practice; the numbering is invented
+(FACT_CHECKS §2.7). Components diagram:
+`../diagrams/observability-components.md`; module:
+`../modules/12-observability-background-jobs.md`.
+<!-- agent-pack:bgjob-observability:end -->
+
 ## Watermark discipline for incremental ingest
 
 - Generate payloads and identifiers from query output instead of retyping them. Hand-copied IDs and timestamps are how wrong rows get stored; pass values through programmatically wherever the tool allows.
@@ -35,6 +95,31 @@
 - This applies directly to the Marketplace watch state (`watermark_ms`, handled threads, pending escalations): advance only past buyer messages actually examined and classified, keep handled and pending-escalation records consistent with what was really replied to or escalated, and never let a quiet hour silently swallow an unexamined message.
 
 ## Building and testing a custom skill
+
+<!-- agent-pack:bgjob-context-audit-skill-building:start -->
+### Context audit gate for new/changed skills
+
+Trigger: creating or revising any custom skill, before test prompts
+run. Audit the draft (and any context file it loads) for:
+
+- [ ] Poisoning — wrong/unverified fact stated as truth.
+- [ ] Distraction — bulk that never fires for the stated trigger
+  (>1/3 of the body = flag).
+- [ ] Clash — contradicts a standing rule (exact-draft approval,
+  no proactive inbox updates, never pay/sign/file without go-ahead,
+  on-demand over recurring).
+- [ ] Stale — dates/prices/names/tool status past validity
+  (~3 months for tool/price claims).
+
+Threshold: any hit → fix or quarantine before testing; a skill that
+tests well on poisoned context is still poisoned. Record the four
+verdicts in the skill's test notes:
+`context-audit: poisoning|distraction|clash|stale = clear|hit`.
+Taxonomy is Breunig's (2025); Anthropic's term is "context rot"
+(PLAYBOOK §2.2). Procedure: `../modules/02-context-audit.md`; flow:
+`../diagrams/context-audit-flow.md`.
+<!-- agent-pack:bgjob-context-audit-skill-building:end -->
+
 
 Use this checklist when creating or revising a custom skill for William, adapted from skill-creator's methodology without its scripts, viewer, packaging, or CLI tooling.
 

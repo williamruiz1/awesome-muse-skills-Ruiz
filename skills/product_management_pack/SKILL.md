@@ -63,6 +63,37 @@ works from what William provides or explicitly asks to pull.
 
 ## Synthesizing research
 
+<!-- agent-pack:pm-rag-threshold:start -->
+### Grounding decision: in-context first, RAG only when earned
+
+Trigger: any spec, brief, or build decision that proposes retrieval
+(RAG, embeddings, vector store) over a document corpus.
+
+1. Score the corpus on seven checks: size, query volume, update
+   rate, cache hit rate, latency need, per-tenant/per-user access
+   control, citation criticality.
+2. Default: corpus under ~200k tokens (~500 pages) → put it in
+   context with prompt caching; no retrieval infrastructure. This is
+   Anthropic's own guidance and a movable heuristic, not a law
+   (FACT_CHECKS §2.1).
+3. Build RAG only if two or more checks are "large / frequent /
+   strict" (e.g. corpus ≫200k tokens AND changing weekly, or
+   access-controlled AND citation-critical). State which two, in
+   writing, in the spec.
+4. If RAG is earned, spec the full pipeline, not just embeddings:
+   structure-aware chunking → contextual chunk headers → embedding +
+   BM25 hybrid (exact terms matter) → retrieve wide, rerank narrow →
+   answers with citations. Hybrid + rerank measured −49%/−67%
+   retrieval failure in vendor tests; cite as vendor tests, not as
+   end-to-end accuracy.
+5. For William-scale corpora (leases, HOA docs, contracts) the
+   expected answer is in-context; proposing RAG there requires the
+   step-3 justification explicitly. Decision flow:
+   `../diagrams/rag-decision-flow.md`; module:
+   `../modules/06-grounding-rag-decision.md`.
+<!-- agent-pack:pm-rag-threshold:end -->
+
+
 - Thematic analysis first: cluster findings, then affinity-map, then
   triangulate across sources before calling anything a conclusion.
 - A finding from two interviews is a hypothesis, not a conclusion. State
@@ -95,6 +126,36 @@ works from what William provides or explicitly asks to pull.
   tried before.
 - Separate signal from noise in trend claims: one competitor launch is an
   anecdote; a pattern across the category is a trend.
+
+
+<!-- agent-pack:pm-boardroom-template:start -->
+## Boardroom template: clarify → disagree → decide
+
+Trigger: William asks to pressure-test a strategy, spec tradeoff, or
+build/buy/skip decision. Roles are functional lenses, never
+celebrity personas (PLAYBOOK §2.8; the source reel's persona framing
+does not survive fact-checking).
+
+1. Clarify (before any argument): the decision in one sentence, the
+   options, the constraints (money, time, compliance), and what
+   evidence would change the answer. If the question cannot be
+   stated in one sentence, stop and clarify with William first.
+2. Disagree: three role lenses argue with real disagreement, each
+   grounded in the material William provided — e.g. Customer/
+   associate impact · Delivery & cost · Risk/compliance/audit.
+   Each lens states: position, strongest evidence, what it would
+   give up. Manufactured consensus is a failure; if all three agree
+   instantly, the clarify step was too shallow — redo it.
+3. Decide: recommendation first, then the deciding reason, then
+   dissent recorded verbatim (which lens objected and why), then
+   the reversal trigger ("revisit if X"). Record in ADR shape
+   (context, decision, alternatives, consequences) when the decision
+   is significant.
+4. Output format: `Decision / Options / Lens positions (3) /
+   Recommendation / Dissent / Reversal trigger` — one page max.
+   Template: `../templates/boardroom-decision.md`; flow:
+   `../diagrams/boardroom-flow.md`.
+<!-- agent-pack:pm-boardroom-template:end -->
 
 ## Stakeholder updates
 

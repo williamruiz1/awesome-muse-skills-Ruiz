@@ -43,6 +43,40 @@
 
 ## Tenant guardrails
 
+<!-- agent-pack:property-voice-of-customer-listing:start -->
+### Voice-of-customer pass for listing copy (no scraping)
+
+Trigger: William asks to draft or improve rental/Marketplace listing
+copy. Output is a draft for his exact approval; nothing posts or
+sends without his instruction, and price/viewing/negotiation
+decisions stay his.
+
+1. Source language only from material William provides or that is
+   already in his records: tenant/buyer messages, inquiry threads,
+   past listing responses. No scraping of Reddit, X, Facebook, or
+   any community (ToS-prohibited; FACT_CHECKS §4.2). No bought or
+   harvested lists.
+2. Extract: the exact phrases people use for what they want and fear
+   (move-in timing, deposit, quiet, parking, laundry), and the
+   emotional driver behind each. Quote phrases verbatim in working
+   notes; paraphrase in copy unless William approves a quote.
+3. Verify every factual claim in the copy against the unit/lease
+   record (rent, deposit, availability date, pets, utilities).
+   Customer language never overrides a fact; a mismatch is flagged,
+   not smoothed over.
+4. Rewrite in their words: headline answers the top driver, first
+   three lines answer the top three questions inquiries actually
+   ask, terms (first month + deposit total) stated plainly up front.
+5. Guardrails: no fair-housing-risk language (no preferences about
+   who should apply), no invented amenities, no urgency claims that
+   are not true, no fee/deadline cited unless the lease says so.
+6. Done when: draft shown exact with a 3-line change note (driver →
+   phrase used → fact verified). Template:
+   `../templates/listing-voice-of-customer-worksheet.md`; module:
+   `../modules/09-voice-of-customer-listing-pass.md`.
+<!-- agent-pack:property-voice-of-customer-listing:end -->
+
+
 - Verify the lease's actual late-fee and notice terms before citing any fee, deadline, or consequence in a tenant reminder. If the lease terms are not in hand, write the reminder without them and flag the gap.
 - Never threaten eviction, non-renewal, legal action, or any step William has not decided. State the amount, the period it covers, and how to pay or reach him; leave consequences to his explicit instruction.
 - Keep amounts exactly as the records show them, including partial payments already received, so a reminder never asks for money already paid.
@@ -53,6 +87,34 @@
 - A vendor's new remit-to address or a tenant's claim of a payment method change gets verified with William before it is recorded or used.
 
 ## Report the run honestly
+
+<!-- agent-pack:property-due-stuck-waiting:start -->
+### Due / stuck / waiting brief (on demand only)
+
+Trigger: William asks for a status brief on rentals/HOA money (or
+"what's due / stuck / waiting"). Never send proactively; his
+no-proactive-inbox-updates rule governs.
+
+Build from real records only (CSV index, Gmail receipts, tracked
+items, documents actually read). One page, three buckets, max 5
+lines per bucket, every line linked to its evidence:
+
+- **Due** — `date · owner · next step` (amount + property/unit where
+  money is owed either direction; keep receivables and payables
+  separate, never netted).
+- **Stuck** — `blocker · since when · decision needed from whom`.
+- **Waiting** — `who · asked when · follow-up date`.
+
+Rules: (1) Unknown stays unknown — no invented dates, amounts, or
+owners; a missing field is written as `unknown`. (2) Possibly-paid
+items appear under Waiting as "possibly paid — verify", never under
+Due as dunnable. (3) Anything needing William's approval (send, pay,
+file) is named as the next step, not done. (4) Do not adopt any
+agent org chart literally; adopt the brief (PLAYBOOK §2.7).
+Template: `../templates/due-stuck-waiting-brief.md`; flow:
+`../diagrams/due-stuck-waiting-flow.md`.
+<!-- agent-pack:property-due-stuck-waiting:end -->
+
 
 - Report counts from real results: filed, skipped as duplicates, sent to Needs-Review, reminders approved, reminders sent. Never report from the fact that a run was started.
 - Name what remains open after the run: unpaid payables with due dates, possibly-paid items awaiting verification, and Needs-Review documents, so nothing filed quietly becomes a missed deadline.
