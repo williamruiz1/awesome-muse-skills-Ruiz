@@ -1,0 +1,5 @@
+name: meeting_prep_brief
+title: Prepare a meeting brief when William asks
+description: When William asks for prep for an HOA board meeting, attorney call, interview, or other meeting, draft a five-block brief with a pocket version from his calendar, email, and memory, on demand only.
+category: Communication
+include_in_prompt: true

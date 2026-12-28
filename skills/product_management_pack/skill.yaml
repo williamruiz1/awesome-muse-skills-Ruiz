@@ -1,0 +1,5 @@
+name: product_management_pack
+title: Product management pack
+description: When William asks for a spec, roadmap, research synthesis, competitive brief, or stakeholder update, use these structures with regulated-industry and internal-tooling context, working only from material he provides or asks to pull.
+category: Product
+include_in_prompt: true

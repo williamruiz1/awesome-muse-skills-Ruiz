@@ -1,0 +1,5 @@
+name: contract_vendor_playbook
+title: Review contracts and vendor agreements against William's playbook
+description: When William asks for a review of a vendor contract, lease, proposal, or renewal for his rentals or Cherry Hill Court, extract the facts first, check scope overlap, price, term, insurance, and notice terms against his playbook, and deliver a severity-ranked memo with draft fallback language for his approval.
+category: Business
+include_in_prompt: true

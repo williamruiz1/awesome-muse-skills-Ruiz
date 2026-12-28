@@ -1,0 +1,5 @@
+name: background_job_integrity
+title: 'Background job integrity: approval gates, watermarks, and skill building'
+description: 'When creating, rewriting, or reporting on a scheduled or background job that can send, publish, pay, or ingest records, label approval-gated slots, report parked runs as pending approval, check before refiring, and advance watermarks only past verified records; also use its checklist when building or testing a custom skill.'
+category: Operations
+include_in_prompt: true

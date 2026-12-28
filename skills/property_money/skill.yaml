@@ -1,0 +1,5 @@
+name: property_money
+title: 'Property money: invoices, bills, and payment reminders'
+description: 'When William asks to file or track rental/HOA invoices and bills, or to draft rent or HOA payment reminders, extract each obligation with property, due date, and status, file it under a dated name after he approves the batch plan, and run the possibly-paid check plus exact-draft approval before any reminder is sent.'
+category: Business
+include_in_prompt: true
